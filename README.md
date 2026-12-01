@@ -3,7 +3,7 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/joyitaf/gpcr-af2-md-ensembles/blob/main/notebooks/gpcr_af2_md_reproducibility_test.ipynb)
 [![tests](https://github.com/joyitaf/gpcr-af2-md-ensembles/actions/workflows/tests.yml/badge.svg)](https://github.com/joyitaf/gpcr-af2-md-ensembles/actions/workflows/tests.yml)
 
-Code for *AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs* (Faruk, Cummins and Glidden-Handgis, bioRxiv, 2026).
+Code for *AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs* (Faruk, Cummins and Glidden-Handgis, bioRxiv, 2026, [doi:10.64898/2026.11.27.769717](https://doi.org/10.64898/2026.11.27.769717)).
 
 We predict AlphaFold2 (AF2) ensembles for five class A GPCRs (ADORA2A, ADRB2, CNR1, CHRM2, OPRD1) at eight MSA subsampling settings, 20 seeds x 5 models each, and compare them with apo molecular dynamics from [GPCRmd](https://www.gpcrmd.org). The comparison covers Cartesian motion (PCA subspace overlap, RMSF, an ANM baseline), conformational states (distance-PCA clustering, nearest-MD-frame distances, activation descriptors) and backbone torsion distributions (dihedral PCA with a Jensen-Shannon divergence calibrated against MD subsamples).
 
@@ -67,7 +67,7 @@ Canonical sequences are fetched from UniProt (accessions in `config/receptors.ya
 
 ### AF2 ensembles
 
-Predictions used ColabFold 1.6.1 (`alphafold2_ptm`, 5 models, 3 recycles, dropout on, templates off) with `--max-msa` set to 512:5120, 256:2560, 128:1280, 64:640, 32:320, 16:160, 8:80 and 1:2, and seeds 1-20: 800 tasks and 4,000 models. The MSAs and all 4,000 models will be deposited on Zenodo with the journal version of the paper; until then they are available from the authors on request. To use them, place them under `data/msas/` and `data/af2/`. To regenerate: `gpcr-af2md af2-tasks` writes the task list and `workflow/af2/predict_array.sbatch` runs it. A new MSA from the ColabFold server can differ from ours because the server databases change, so use the paper's MSAs to reproduce its numbers.
+Predictions used ColabFold 1.6.1 (`alphafold2_ptm`, 5 models, 3 recycles, dropout on, templates off) with `--max-msa` set to 512:5120, 256:2560, 128:1280, 64:640, 32:320, 16:160, 8:80 and 1:2, and seeds 1-20: 800 tasks and 4,000 models. The MSAs and all 4,000 models are on Zenodo ([doi:10.5281/zenodo.24592084](https://doi.org/10.5281/zenodo.24592084)). To use them, place them under `data/msas/` and `data/af2/`. To regenerate: `gpcr-af2md af2-tasks` writes the task list and `workflow/af2/predict_array.sbatch` runs it. A new MSA from the ColabFold server can differ from ours because the server databases change, so use the paper's MSAs to reproduce its numbers.
 
 ## Reproduce the paper
 
@@ -104,7 +104,7 @@ Stages can also be run one at a time: `fetch`, `prepare`, `cartesian`, `dpca`, `
 
 ## Citation
 
-Please cite the preprint (see `CITATION.cff`) and GPCRmd. The AF2 alignments and predicted models are on Zenodo ([doi:10.5281/zenodo.24592084](https://doi.org/10.5281/zenodo.24592084)). If you use the AF2 ensembles, also cite ColabFold (Mirdita *et al.*, *Nat Methods* 19, 679-682, 2022) and AlphaFold2 (Jumper *et al.*, *Nature* 596, 583-589, 2021).
+Please cite the preprint ([doi:10.64898/2026.11.27.769717](https://doi.org/10.64898/2026.11.27.769717); see `CITATION.cff`) and GPCRmd. The AF2 alignments and predicted models are on Zenodo ([doi:10.5281/zenodo.24592084](https://doi.org/10.5281/zenodo.24592084)). If you use the AF2 ensembles, also cite ColabFold (Mirdita *et al.*, *Nat Methods* 19, 679-682, 2022) and AlphaFold2 (Jumper *et al.*, *Nature* 596, 583-589, 2021).
 
 ## License
 
